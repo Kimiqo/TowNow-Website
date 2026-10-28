@@ -1,9 +1,11 @@
 import { motion, useReducedMotion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useRef, useState, useEffect } from 'react'
+import { lazy, Suspense, useRef, useState, useEffect } from 'react'
+import '../scene.css'
 import Typewriter from 'typewriter-effect'
 import MagneticButton from '../components/MagneticButton'
 import DeviceFrame from '../components/DeviceFrame'
+const RoadScene = lazy(() => import('../components/RoadScene'))
 import {
   features,
   imageAssets,
@@ -102,13 +104,23 @@ function NumberCounter({ to }: { to: number }) {
 /* ────────────────────────────────────────────────── */
 function HorizontalScrollVideos() {
   const targetRef = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [travel, setTravel] = useState(0)
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const observer = new ResizeObserver(() => setTravel(Math.max(0, track.scrollWidth - document.documentElement.clientWidth)))
+    observer.observe(track)
+    observer.observe(document.documentElement)
+    return () => observer.disconnect()
+  }, [])
   const { scrollYProgress } = useScroll({
     target: targetRef,
   })
   const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
 
-  // 3 items -> to scroll to the last item, we shift left by 200vw or ~66.66% of the track.
-  const x = useTransform(smoothScroll, [0, 1], ['0%', '-66.666%'])
+  // Measure actual travel so the final card remains on screen at every breakpoint.
+  const x = useTransform(smoothScroll, [0, 1], [0, -travel])
 
   // Use smoothScroll to determine active video for opacity dimming
   const opacity1 = useTransform(smoothScroll, [0, 0.25], [1, 0.4])
@@ -125,20 +137,21 @@ function HorizontalScrollVideos() {
     <section ref={targetRef} className="relative h-[300vh] bg-black">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <motion.div
-          style={{ x, willChange: 'transform', transform: 'translateZ(0)' }}
-          className="flex w-[300vw] items-center px-[5vw] sm:px-[10vw]"
+          ref={trackRef}
+          style={{ x, willChange: 'transform' }}
+          className="flex w-max gap-[10vw] items-center px-[10vw] sm:px-[20vw]"
         >
           {videos.map((vid, idx) => (
             <motion.div
               key={idx}
-              className="relative flex h-[60vh] w-[80vw] sm:w-[60vw] mx-auto shrink-0 flex-col justify-center rounded-3xl bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl mr-[10vw]"
+              className="relative flex h-[60vh] w-[80vw] sm:w-[60vw] shrink-0 flex-col justify-center rounded-3xl bg-zinc-900 border border-white/10 overflow-hidden shadow-2xl"
               style={{ opacity: vid.opacity, willChange: 'opacity' }}
             >
               {/* Placeholder for actual video */}
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 flex items-center justify-center">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-700">
+                {idx === 0 ? <div className="story-road-scene"><Suspense fallback={<span className="text-tow-primary">TowNow</span>}><RoadScene /></Suspense></div> : <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-700">
                   <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
+                </svg>}
               </div>
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -270,6 +283,11 @@ function BentoBoxIntegrations() {
 export default function HomePage() {
   const [activeFeature, setActiveFeature] = useState(0)
   const reduceMotion = useReducedMotion()
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const smoothHero = useSpring(heroProgress, { stiffness: 90, damping: 28 })
+  const titleScale = useTransform(smoothHero, [0, 0.85], [1, 1.18])
+  const titleTracking = useTransform(smoothHero, [0, 0.85], ['0em', '-0.035em'])
 
   /* ── Global scroll progress for background transitions ── */
   const { scrollYProgress: rawPageScroll } = useScroll()
@@ -305,8 +323,8 @@ export default function HomePage() {
     ['rgba(255,255,255,0.7)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.7)']
   )
 
-  const heroY = useTransform(pageScroll, [0, 0.15], [0, -150])
-  const heroOpacity = useTransform(pageScroll, [0, 0.15], [1, 0])
+  const heroY = useTransform(smoothHero, [0, 1], [0, 140])
+  const heroOpacity = useTransform(smoothHero, [0, 0.35, 0.9], [1, 1, 0])
 
   const staggerContainer = {
     hidden: { opacity: 0 },
@@ -350,6 +368,7 @@ export default function HomePage() {
           {/*  SECTION 1 — HERO: Minimal, centered, storytelling */}
           {/* ═══════════════════════════════════════════════════ */}
           <section
+            ref={heroRef}
             id="homepage-hero"
             className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center"
           >
@@ -361,7 +380,7 @@ export default function HomePage() {
             />
 
             <motion.div
-              style={{ y: heroY, opacity: heroOpacity }}
+              style={reduceMotion ? {} : { y: heroY, opacity: heroOpacity, scale: titleScale }}
               className="relative z-10"
             >
               <motion.div
@@ -376,7 +395,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="overflow-hidden">
-                  <motion.h1 variants={lineUp} className="font-serif text-5xl font-bold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px]">
+                  <motion.h1 variants={lineUp} style={reduceMotion ? {} : { letterSpacing: titleTracking }} className="font-serif text-5xl font-bold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px]">
                     Tow trucks.
                     <br />
                     <span className="text-[#FF6B35]">

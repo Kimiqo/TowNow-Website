@@ -37,16 +37,13 @@ export default function Layout({ children }: LayoutProps) {
   }, [isHomepage])
 
   useLayoutEffect(() => {
-    if (!isHomepage) {
-      setHeaderVisible(true)
-      return
-    }
-    setHeaderVisible(false)
-    updateHeaderFromScroll()
+    const frame = requestAnimationFrame(updateHeaderFromScroll)
+    return () => cancelAnimationFrame(frame)
   }, [isHomepage, pathname, updateHeaderFromScroll])
 
   useEffect(() => {
-    setMobileNavOpen(false)
+    const frame = requestAnimationFrame(() => setMobileNavOpen(false))
+    return () => cancelAnimationFrame(frame)
   }, [pathname])
 
   useEffect(() => {

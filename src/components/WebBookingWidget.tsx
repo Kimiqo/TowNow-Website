@@ -55,7 +55,7 @@ export default function WebBookingWidget() {
   const handlePhoneSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!phone) return
-    // Here we would call the Moolre SMS API
+    // Demonstration only: no SMS request is made.
     simulateApiCall(1200, 3)
   }
 
@@ -89,6 +89,7 @@ export default function WebBookingWidget() {
 
   return (
     <div className="relative w-full max-w-[420px] overflow-hidden rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.1)] sm:p-8 text-black border border-gray-100 z-20">
+      <p className="mb-5 rounded-xl border border-orange-200 bg-orange-50 p-3 text-xs leading-relaxed text-orange-950"><strong>Booking preview.</strong> This demo does not send SMS, verify your identity or dispatch a truck. Use sample details only. For enquiries, <a href="/contact" className="underline">contact TowNow</a>.</p>
       <div className="relative h-[480px]"> {/* Increased height for new steps */}
         <AnimatePresence custom={1} mode="wait">
           
@@ -276,7 +277,7 @@ export default function WebBookingWidget() {
             >
               <div className="mb-6">
                 <h2 className="text-[28px] font-bold tracking-tight">Enter code</h2>
-                <p className="text-sm text-gray-500 mt-1">We sent a 6-digit code to +233 {phone}</p>
+                <p className="text-sm text-gray-500 mt-1">Demo only: enter any six digits. No SMS has been sent.</p>
               </div>
               
               <div className="flex-1 flex flex-col justify-center">
@@ -379,9 +380,9 @@ export default function WebBookingWidget() {
               <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-green-50 text-green-600">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <h2 className="text-[28px] font-bold text-black mb-2">Finding a driver...</h2>
+              <h2 className="text-[28px] font-bold text-black mb-2">Preview complete</h2>
               <p className="text-sm text-gray-500 mb-8 max-w-[250px]">
-                We are connecting you to a nearby truck. Check your phone for live tracking.
+                You have explored the booking steps. No driver has been contacted or dispatched.
               </p>
 
               <button 

@@ -40,7 +40,7 @@ export default function CustomCursor() {
       window.removeEventListener('mouseover', handleMouseOver)
       document.removeEventListener('mouseleave', handleMouseLeave)
     }
-  }, [isVisible])
+  }, [isVisible, cursorX, cursorY])
 
   // Hide default cursor globally
   useEffect(() => {
