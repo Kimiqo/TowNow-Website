@@ -10,9 +10,15 @@ interface MagneticButtonProps {
   onClick?: () => void
 }
 
-export default function MagneticButton({ children, className, href, to, onClick }: MagneticButtonProps) {
+export default function MagneticButton({
+  children,
+  className,
+  href,
+  to,
+  onClick,
+}: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null)
-  
+
   const springX = useSpring(0, { stiffness: 150, damping: 15, mass: 0.1 })
   const springY = useSpring(0, { stiffness: 150, damping: 15, mass: 0.1 })
 

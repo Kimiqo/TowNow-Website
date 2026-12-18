@@ -9,7 +9,12 @@ type RevealProps = {
   once?: boolean
 }
 
-export default function Reveal({ children, delay = 0, className, once = false }: RevealProps) {
+export default function Reveal({
+  children,
+  delay = 0,
+  className,
+  once = false,
+}: RevealProps) {
   const reduceMotion = useReducedMotion()
 
   if (reduceMotion) {

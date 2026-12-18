@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 export default function CustomCursor() {
   const cursorX = useMotionValue(-100)
   const cursorY = useMotionValue(-100)
-  
+
   const springX = useSpring(cursorX, { stiffness: 400, damping: 28, mass: 0.2 })
   const springY = useSpring(cursorY, { stiffness: 400, damping: 28, mass: 0.2 })
-  
+
   const [isHovering, setIsHovering] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -20,7 +20,11 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest('a, button, [role="button"], input, select, textarea, .cursor-interactive')) {
+      if (
+        target.closest(
+          'a, button, [role="button"], input, select, textarea, .cursor-interactive',
+        )
+      ) {
         setIsHovering(true)
       } else {
         setIsHovering(false)
@@ -34,7 +38,7 @@ export default function CustomCursor() {
     window.addEventListener('mousemove', moveCursor)
     window.addEventListener('mouseover', handleMouseOver)
     document.addEventListener('mouseleave', handleMouseLeave)
-    
+
     return () => {
       window.removeEventListener('mousemove', moveCursor)
       window.removeEventListener('mouseover', handleMouseOver)
@@ -69,7 +73,7 @@ export default function CustomCursor() {
         y: springY,
         translateX: '-50%',
         translateY: '-50%',
-        opacity: isVisible ? 1 : 0
+        opacity: isVisible ? 1 : 0,
       }}
       animate={{
         width: isHovering ? 64 : 16,

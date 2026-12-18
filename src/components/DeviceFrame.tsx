@@ -12,10 +12,10 @@ export default function DeviceFrame({ children }: { children: ReactNode }) {
           {/* Sensor */}
           <div className="w-[6px] h-[6px] rounded-full bg-[#111] shadow-[inset_0_0_1px_rgba(255,255,255,0.1)] mr-1"></div>
         </div>
-        
+
         {/* Power Button */}
         <div className="absolute -right-[11px] top-[140px] h-[60px] w-[3px] rounded-r-md bg-[#222]"></div>
-        
+
         {/* Volume Buttons */}
         <div className="absolute -left-[11px] top-[120px] h-[50px] w-[3px] rounded-l-md bg-[#222]"></div>
         <div className="absolute -left-[11px] top-[180px] h-[50px] w-[3px] rounded-l-md bg-[#222]"></div>

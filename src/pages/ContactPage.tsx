@@ -22,10 +22,12 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-tow-ink/90 to-tow-ink/40" />
         <div className="relative mx-auto flex min-h-[38vh] max-w-6xl flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-14">
           <Reveal>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl lg:text-6xl">Contact TowNow</h1>
+            <h1 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl lg:text-6xl">
+              Contact TowNow
+            </h1>
             <p className="mt-3 max-w-2xl text-base text-zinc-200 sm:mt-4 sm:text-lg">
-              Questions about the service, press, or partnerships—we read every message. For urgent roadside help, use the
-              TowNow app once it is live in your area.
+              Questions about the service, press, or partnerships—we read every message.
+              For urgent roadside help, use the TowNow app once it is live in your area.
             </p>
           </Reveal>
         </div>
@@ -37,7 +39,9 @@ export default function ContactPage() {
             <div className="rounded-2xl border border-tow-border/90 bg-tow-surface p-5 shadow-card sm:rounded-3xl sm:p-6">
               <h2 className="text-lg font-semibold">General</h2>
               <p className="mt-2 text-tow-muted">hello@townow.com</p>
-              <p className="mt-1 text-sm text-tow-muted">Replace with your production inbox.</p>
+              <p className="mt-1 text-sm text-tow-muted">
+                Replace with your production inbox.
+              </p>
             </div>
             <div className="rounded-2xl border border-tow-border/90 bg-tow-surface p-5 shadow-card sm:rounded-3xl sm:p-6">
               <h2 className="text-lg font-semibold">Driver support</h2>
@@ -47,7 +51,9 @@ export default function ContactPage() {
               <h2 className="text-lg font-semibold">Office (placeholder)</h2>
               <p className="mt-2 text-tow-muted">100 Market Street, Suite 400</p>
               <p className="text-tow-muted">San Francisco, CA</p>
-              <p className="mt-3 text-sm text-tow-muted">Mon–Fri, 9:00–17:00 local time</p>
+              <p className="mt-3 text-sm text-tow-muted">
+                Mon–Fri, 9:00–17:00 local time
+              </p>
             </div>
           </Reveal>
 
@@ -58,7 +64,8 @@ export default function ContactPage() {
             >
               <h2 className="text-xl font-semibold">Send a message</h2>
               <p className="mt-2 text-sm text-tow-muted">
-                This form is a front-end placeholder—wire it to your API or form provider when ready.
+                This form is a front-end placeholder—wire it to your API or form provider
+                when ready.
               </p>
 
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -117,7 +124,8 @@ export default function ContactPage() {
 
               {submitted ? (
                 <p className="mt-4 text-sm font-medium text-emerald-600" role="status">
-                  Thanks—this demo does not send email yet, but your fields validated successfully.
+                  Thanks—this demo does not send email yet, but your fields validated
+                  successfully.
                 </p>
               ) : null}
             </form>

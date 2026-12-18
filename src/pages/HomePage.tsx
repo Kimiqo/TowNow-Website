@@ -1,4 +1,10 @@
-import { motion, useReducedMotion, useScroll, useTransform, useSpring } from 'framer-motion'
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  useSpring,
+} from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { lazy, Suspense, useRef, useState, useEffect } from 'react'
 import '../scene.css'
@@ -6,10 +12,7 @@ import Typewriter from 'typewriter-effect'
 import MagneticButton from '../components/MagneticButton'
 import DeviceFrame from '../components/DeviceFrame'
 const RoadScene = lazy(() => import('../components/RoadScene'))
-import {
-  features,
-  imageAssets,
-} from '../data/siteContent'
+import { features, imageAssets } from '../data/siteContent'
 
 /* ────────────────────────────────────────────────── */
 /*  Pain-point stats for "THE PROBLEM" section        */
@@ -35,7 +38,15 @@ const painPoints = [
 /* ────────────────────────────────────────────────── */
 /*  Single word that fades in based on scroll         */
 /* ────────────────────────────────────────────────── */
-function ScrollWord({ progress, range, children }: { progress: import('framer-motion').MotionValue<number>; range: [number, number]; children: string }) {
+function ScrollWord({
+  progress,
+  range,
+  children,
+}: {
+  progress: import('framer-motion').MotionValue<number>
+  range: [number, number]
+  children: string
+}) {
   const opacity = useTransform(progress, range, [0.25, 1])
   return (
     <motion.span style={{ opacity }} className="inline-block">
@@ -47,13 +58,23 @@ function ScrollWord({ progress, range, children }: { progress: import('framer-mo
 /* ────────────────────────────────────────────────── */
 /*  Paragraph that reveals word-by-word on scroll     */
 /* ────────────────────────────────────────────────── */
-function ScrollRevealParagraph({ text, className = '' }: { text: string; className?: string }) {
+function ScrollRevealParagraph({
+  text,
+  className = '',
+}: {
+  text: string
+  className?: string
+}) {
   const containerRef = useRef<HTMLParagraphElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 0.8', 'start 0.4'],
   })
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   const words = text.split(' ')
 
@@ -85,7 +106,11 @@ function NumberCounter({ to }: { to: number }) {
     offset: ['start 0.9', 'start 0.4'],
   })
 
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
   const numberValue = useTransform(smoothProgress, [0, 1], [0, to])
 
   useEffect(() => {
@@ -109,7 +134,9 @@ function HorizontalScrollVideos() {
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
-    const observer = new ResizeObserver(() => setTravel(Math.max(0, track.scrollWidth - document.documentElement.clientWidth)))
+    const observer = new ResizeObserver(() =>
+      setTravel(Math.max(0, track.scrollWidth - document.documentElement.clientWidth)),
+    )
     observer.observe(track)
     observer.observe(document.documentElement)
     return () => observer.disconnect()
@@ -117,7 +144,11 @@ function HorizontalScrollVideos() {
   const { scrollYProgress } = useScroll({
     target: targetRef,
   })
-  const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   // Measure actual travel so the final card remains on screen at every breakpoint.
   const x = useTransform(smoothScroll, [0, 1], [0, -travel])
@@ -149,15 +180,37 @@ function HorizontalScrollVideos() {
             >
               {/* Placeholder for actual video */}
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 flex items-center justify-center">
-                {idx === 0 ? <div className="story-road-scene"><Suspense fallback={<span className="text-tow-primary">TowNow</span>}><RoadScene /></Suspense></div> : <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-zinc-700">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>}
+                {idx === 0 ? (
+                  <div className="story-road-scene">
+                    <Suspense fallback={<span className="text-tow-primary">TowNow</span>}>
+                      <RoadScene />
+                    </Suspense>
+                  </div>
+                ) : (
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-zinc-700"
+                  >
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                )}
               </div>
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="relative z-10 mt-auto p-8 sm:p-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF6B35] mb-3">0{idx + 1} / SEE IT WORK</p>
-                <h3 className="font-serif text-3xl font-bold text-white sm:text-4xl md:text-5xl">{vid.text}</h3>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF6B35] mb-3">
+                  0{idx + 1} / SEE IT WORK
+                </p>
+                <h3 className="font-serif text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+                  {vid.text}
+                </h3>
               </div>
             </motion.div>
           ))}
@@ -203,12 +256,16 @@ function BentoBoxIntegrations() {
           >
             <div className="relative z-10 flex flex-col h-full">
               <h3 className="text-2xl font-bold text-white mb-2">SMS Notifications</h3>
-              <p className="text-sm text-zinc-400">Keep drivers and riders in the loop with instant updates.</p>
+              <p className="text-sm text-zinc-400">
+                Keep drivers and riders in the loop with instant updates.
+              </p>
 
               <div className="mt-auto self-center bg-black border border-white/10 rounded-2xl py-4 px-8 shadow-inner">
                 <span className="text-zinc-600 font-mono text-sm mr-3">OTP:</span>
                 <span className="font-mono font-bold text-[#FF6B35] tracking-[0.25em] relative text-lg">
-                  <span className="opacity-0 transition-opacity duration-700 group-hover:opacity-100">482914</span>
+                  <span className="opacity-0 transition-opacity duration-700 group-hover:opacity-100">
+                    482914
+                  </span>
                   <span className="absolute inset-0 bg-[#FF6B35]/20 animate-pulse transition-opacity duration-300 group-hover:opacity-0 rounded" />
                 </span>
               </div>
@@ -225,7 +282,9 @@ function BentoBoxIntegrations() {
           >
             <div className="relative z-10 flex flex-col h-full">
               <h3 className="text-2xl font-bold text-white mb-2">USSD Access</h3>
-              <p className="text-sm text-zinc-400">Request a tow without internet. Fast and reliable.</p>
+              <p className="text-sm text-zinc-400">
+                Request a tow without internet. Fast and reliable.
+              </p>
 
               <div className="mt-auto self-center relative">
                 <div className="bg-[#FF6B35]/10 border border-[#FF6B35]/30 text-[#FF9F73] font-mono text-2xl font-bold rounded-2xl py-4 px-8 cursor-pointer transition-transform group-hover:scale-105">
@@ -249,24 +308,48 @@ function BentoBoxIntegrations() {
           >
             <div className="relative z-10 flex flex-col h-full">
               <h3 className="text-2xl font-bold text-white mb-2">Automated Payouts</h3>
-              <p className="text-sm text-zinc-400">Instant disbursements to drivers upon completion.</p>
+              <p className="text-sm text-zinc-400">
+                Instant disbursements to drivers upon completion.
+              </p>
 
               <div className="mt-auto relative h-20 flex items-center justify-center bg-black/40 rounded-2xl border border-white/5">
                 <div className="flex items-center gap-6 text-[#FF6B35]">
                   {/* User Icon */}
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-zinc-500"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="text-zinc-500"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
 
                   {/* Flowing dots */}
                   <div className="relative w-20 h-[2px] bg-white/5 overflow-hidden rounded-full">
                     <motion.div
                       className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-[#FF6B35] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
                       animate={{ x: ['-100%', '300%'] }}
-                      transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }}
+                      transition={{ repeat: Infinity, duration: 1.2, ease: 'linear' }}
                     />
                   </div>
 
                   {/* Truck/Driver Icon */}
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#FF6B35]"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="text-[#FF6B35]"
+                  >
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M2 10h20" />
+                  </svg>
                 </div>
               </div>
             </div>
@@ -284,43 +367,64 @@ export default function HomePage() {
   const [activeFeature, setActiveFeature] = useState(0)
   const reduceMotion = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
-  const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
   const smoothHero = useSpring(heroProgress, { stiffness: 90, damping: 28 })
   const titleScale = useTransform(smoothHero, [0, 0.85], [1, 1.18])
   const titleTracking = useTransform(smoothHero, [0, 0.85], ['0em', '-0.035em'])
 
   /* ── Global scroll progress for background transitions ── */
   const { scrollYProgress: rawPageScroll } = useScroll()
-  const pageScroll = useSpring(rawPageScroll, { stiffness: 100, damping: 30, restDelta: 0.001 })
+  const pageScroll = useSpring(rawPageScroll, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  })
 
   const pageBackground = useTransform(
     pageScroll,
-    [0, 0.12, 0.18, 0.70, 0.82, 1],
-    ['#F5F2EB', '#F5F2EB', '#0A0A0A', '#0A0A0A', '#F5F2EB', '#F5F2EB']
+    [0, 0.12, 0.18, 0.7, 0.82, 1],
+    ['#F5F2EB', '#F5F2EB', '#0A0A0A', '#0A0A0A', '#F5F2EB', '#F5F2EB'],
   )
 
   const sectionTextColor = useTransform(
     pageScroll,
-    [0, 0.12, 0.18, 0.70, 0.82, 1],
-    ['#111111', '#111111', '#EAEAEA', '#EAEAEA', '#111111', '#111111']
+    [0, 0.12, 0.18, 0.7, 0.82, 1],
+    ['#111111', '#111111', '#EAEAEA', '#EAEAEA', '#111111', '#111111'],
   )
 
   const mutedColor = useTransform(
     pageScroll,
-    [0, 0.12, 0.18, 0.70, 0.82, 1],
-    ['#7A7A7A', '#7A7A7A', '#999999', '#999999', '#7A7A7A', '#7A7A7A']
+    [0, 0.12, 0.18, 0.7, 0.82, 1],
+    ['#7A7A7A', '#7A7A7A', '#999999', '#999999', '#7A7A7A', '#7A7A7A'],
   )
 
   const borderColor = useTransform(
     pageScroll,
-    [0, 0.12, 0.18, 0.70, 0.82, 1],
-    ['rgba(0,0,0,0.08)', 'rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)', 'rgba(255,255,255,0.1)', 'rgba(0,0,0,0.08)', 'rgba(0,0,0,0.08)']
+    [0, 0.12, 0.18, 0.7, 0.82, 1],
+    [
+      'rgba(0,0,0,0.08)',
+      'rgba(0,0,0,0.08)',
+      'rgba(255,255,255,0.1)',
+      'rgba(255,255,255,0.1)',
+      'rgba(0,0,0,0.08)',
+      'rgba(0,0,0,0.08)',
+    ],
   )
 
   const cardBg = useTransform(
     pageScroll,
-    [0, 0.12, 0.18, 0.70, 0.82, 1],
-    ['rgba(255,255,255,0.7)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.7)', 'rgba(255,255,255,0.7)']
+    [0, 0.12, 0.18, 0.7, 0.82, 1],
+    [
+      'rgba(255,255,255,0.7)',
+      'rgba(255,255,255,0.7)',
+      'rgba(255,255,255,0.05)',
+      'rgba(255,255,255,0.05)',
+      'rgba(255,255,255,0.7)',
+      'rgba(255,255,255,0.7)',
+    ],
   )
 
   const heroY = useTransform(smoothHero, [0, 1], [0, 140])
@@ -330,13 +434,17 @@ export default function HomePage() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.1 }
-    }
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 },
+    },
   }
 
   const lineUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: 'easeOut' as const },
+    },
   }
 
   const pageScale = useTransform(pageScroll, [0, 0.15], [1, 0.96])
@@ -358,7 +466,6 @@ export default function HomePage() {
         transition={{ duration: 0.7 }}
         style={{ color: sectionTextColor }}
       >
-
         {/* We wrap the first sections in the scale effect so it zooms out, but leave the sticky sections outside! */}
         <motion.div
           className="bg-tow-bg origin-top shadow-2xl relative z-20"
@@ -375,27 +482,35 @@ export default function HomePage() {
             {/* Subtle gradient orb — optimized to remove blur filter */}
             <div
               className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[800px] w-[800px] rounded-full opacity-40"
-              style={{ background: 'radial-gradient(circle, rgba(255,107,53,0.15) 0%, rgba(255,107,53,0.05) 40%, transparent 70%)' }}
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,107,53,0.15) 0%, rgba(255,107,53,0.05) 40%, transparent 70%)',
+              }}
               aria-hidden
             />
 
             <motion.div
-              style={reduceMotion ? {} : { y: heroY, opacity: heroOpacity, scale: titleScale }}
+              style={
+                reduceMotion ? {} : { y: heroY, opacity: heroOpacity, scale: titleScale }
+              }
               className="relative z-10"
             >
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-              >
+              <motion.div variants={staggerContainer} initial="hidden" animate="visible">
                 <div className="overflow-hidden mb-6">
-                  <motion.p variants={lineUp} className="text-xs font-medium uppercase tracking-[0.25em] text-tow-muted sm:text-sm">
+                  <motion.p
+                    variants={lineUp}
+                    className="text-xs font-medium uppercase tracking-[0.25em] text-tow-muted sm:text-sm"
+                  >
                     TOWNOW
                   </motion.p>
                 </div>
 
                 <div className="overflow-hidden">
-                  <motion.h1 variants={lineUp} style={reduceMotion ? {} : { letterSpacing: titleTracking }} className="font-serif text-5xl font-bold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px]">
+                  <motion.h1
+                    variants={lineUp}
+                    style={reduceMotion ? {} : { letterSpacing: titleTracking }}
+                    className="font-serif text-5xl font-bold leading-[1.1] sm:text-6xl md:text-7xl lg:text-8xl min-h-[140px] sm:min-h-[160px] md:min-h-[180px]"
+                  >
                     Tow trucks.
                     <br />
                     <span className="text-[#FF6B35]">
@@ -413,20 +528,41 @@ export default function HomePage() {
                 </div>
 
                 <div className="overflow-hidden mt-8">
-                  <motion.p variants={lineUp} className="mx-auto max-w-md text-base text-tow-muted sm:text-lg md:text-xl">
-                    <span className="font-semibold" style={{ color: '#E85D31' }}>Flat pricing</span> — no haggling, no surprises.
+                  <motion.p
+                    variants={lineUp}
+                    className="mx-auto max-w-md text-base text-tow-muted sm:text-lg md:text-xl"
+                  >
+                    <span className="font-semibold" style={{ color: '#E85D31' }}>
+                      Flat pricing
+                    </span>{' '}
+                    — no haggling, no surprises.
                     <br />
                     Available 24/7 across Ghana.
                   </motion.p>
                 </div>
 
-                <motion.div variants={lineUp} className="mt-10 flex flex-wrap justify-center gap-4">
+                <motion.div
+                  variants={lineUp}
+                  className="mt-10 flex flex-wrap justify-center gap-4"
+                >
                   <MagneticButton
                     to="/book"
                     className="inline-flex items-center gap-2 rounded-full bg-[#FF6B35] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#E85D31] sm:text-base cursor-none"
                   >
                     Book a Tow
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
                   </MagneticButton>
                 </motion.div>
               </motion.div>
@@ -439,9 +575,17 @@ export default function HomePage() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}
             >
-              <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-tow-muted">Scroll</span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-tow-muted">
+                Scroll
+              </span>
               <motion.svg
-                width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-tow-muted"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-tow-muted"
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               >
@@ -477,7 +621,12 @@ export default function HomePage() {
                 <motion.div
                   key={point.stat}
                   className="rounded-3xl p-7 sm:p-8 backdrop-blur-sm"
-                  style={{ backgroundColor: cardBg, borderColor, borderWidth: 1, borderStyle: 'solid' }}
+                  style={{
+                    backgroundColor: cardBg,
+                    borderColor,
+                    borderWidth: 1,
+                    borderStyle: 'solid',
+                  }}
                   initial={reduceMotion ? {} : { opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -485,16 +634,25 @@ export default function HomePage() {
                   whileHover={{
                     y: -6,
                     borderColor: 'rgba(255, 107, 53, 0.5)',
-                    boxShadow: '0 20px 40px -10px rgba(255, 107, 53, 0.15)'
+                    boxShadow: '0 20px 40px -10px rgba(255, 107, 53, 0.15)',
                   }}
                 >
-                  <p className="font-serif text-4xl font-bold italic sm:text-5xl" style={{ color: '#FF6B35' }}>
+                  <p
+                    className="font-serif text-4xl font-bold italic sm:text-5xl"
+                    style={{ color: '#FF6B35' }}
+                  >
                     {point.stat}
                   </p>
-                  <motion.p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ color: mutedColor }}>
+                  <motion.p
+                    className="mt-2 text-[10px] font-semibold uppercase tracking-[0.2em]"
+                    style={{ color: mutedColor }}
+                  >
                     {point.label}
                   </motion.p>
-                  <motion.p className="mt-4 text-sm leading-relaxed" style={{ color: mutedColor }}>
+                  <motion.p
+                    className="mt-4 text-sm leading-relaxed"
+                    style={{ color: mutedColor }}
+                  >
                     {point.desc}
                   </motion.p>
                 </motion.div>
@@ -530,7 +688,8 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, duration: 0.6 }}
               >
-                TowNow connects you to verified tow truck drivers instantly. No calls, no haggling, no uncertainty.
+                TowNow connects you to verified tow truck drivers instantly. No calls, no
+                haggling, no uncertainty.
               </motion.p>
             </div>
           </section>
@@ -593,7 +752,9 @@ export default function HomePage() {
                       muted
                       loop
                       playsInline
-                      style={{ filter: 'hue-rotate(90deg)' }} /* Just to differentiate placeholder visually */
+                      style={{
+                        filter: 'hue-rotate(90deg)',
+                      }} /* Just to differentiate placeholder visually */
                     />
 
                     {/* Overlay feature text */}
@@ -614,28 +775,42 @@ export default function HomePage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, margin: '-10% 0px -40% 0px' }}
                     onViewportEnter={() => setActiveFeature(index)}
-                    className={`cursor-pointer rounded-[2rem] p-8 sm:p-10 transition-all duration-500 outline-none border ${activeFeature === index
-                      ? 'border-[#FF6B35]/30 bg-white/10 shadow-2xl backdrop-blur-lg'
-                      : 'border-transparent hover:border-white/10 hover:bg-white/5'
-                      }`}
+                    className={`cursor-pointer rounded-[2rem] p-8 sm:p-10 transition-all duration-500 outline-none border ${
+                      activeFeature === index
+                        ? 'border-[#FF6B35]/30 bg-white/10 shadow-2xl backdrop-blur-lg'
+                        : 'border-transparent hover:border-white/10 hover:bg-white/5'
+                    }`}
                     onMouseEnter={() => setActiveFeature(index)}
                     onFocus={() => setActiveFeature(index)}
                     onClick={() => setActiveFeature(index)}
                   >
-                    <p className={`text-[10px] font-semibold uppercase tracking-[0.2em] mb-3 transition-colors duration-500 ${activeFeature === index ? 'text-[#FF9F73]' : 'text-zinc-500'
-                      }`}>
+                    <p
+                      className={`text-[10px] font-semibold uppercase tracking-[0.2em] mb-3 transition-colors duration-500 ${
+                        activeFeature === index ? 'text-[#FF9F73]' : 'text-zinc-500'
+                      }`}
+                    >
                       {`0${index + 1}`}
                     </p>
-                    <h3 className={`font-serif text-3xl font-bold sm:text-4xl transition-colors duration-500 ${activeFeature === index ? 'text-white' : 'text-zinc-500'
-                      }`}>
+                    <h3
+                      className={`font-serif text-3xl font-bold sm:text-4xl transition-colors duration-500 ${
+                        activeFeature === index ? 'text-white' : 'text-zinc-500'
+                      }`}
+                    >
                       {feature}
                     </h3>
-                    <p className={`mt-4 text-base leading-relaxed sm:text-lg transition-colors duration-500 ${activeFeature === index ? 'text-zinc-300' : 'text-zinc-600'
-                      }`}>
-                      {index === 0 && 'Watch your tow truck approach with live GPS. Know exactly when help arrives.'}
-                      {index === 1 && 'See the price before you confirm. No surge, no surprises. Flat fares, always.'}
-                      {index === 2 && 'Every driver is background-checked and rated. Your safety is non-negotiable.'}
-                      {index === 3 && "Day or night, rain or shine. We're always one tap away."}
+                    <p
+                      className={`mt-4 text-base leading-relaxed sm:text-lg transition-colors duration-500 ${
+                        activeFeature === index ? 'text-zinc-300' : 'text-zinc-600'
+                      }`}
+                    >
+                      {index === 0 &&
+                        'Watch your tow truck approach with live GPS. Know exactly when help arrives.'}
+                      {index === 1 &&
+                        'See the price before you confirm. No surge, no surprises. Flat fares, always.'}
+                      {index === 2 &&
+                        'Every driver is background-checked and rated. Your safety is non-negotiable.'}
+                      {index === 3 &&
+                        "Day or night, rain or shine. We're always one tap away."}
                     </p>
                   </motion.article>
                 ))}
@@ -644,14 +819,19 @@ export default function HomePage() {
           </div>
         </section>
 
-
         {/* ═══════════════════════════════════════════════════ */}
         {/*  SECTION 4.5 — STATS: Number counter             */}
         {/* ═══════════════════════════════════════════════════ */}
         <section className="relative px-6 py-28 sm:py-36 md:py-44 overflow-hidden">
           {/* Subtle glowing radial background - optimized */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="h-[800px] w-[800px] rounded-full opacity-30" style={{ background: 'radial-gradient(circle, rgba(255,107,53,0.15) 0%, rgba(255,107,53,0.05) 40%, transparent 70%)' }} />
+            <div
+              className="h-[800px] w-[800px] rounded-full opacity-30"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(255,107,53,0.15) 0%, rgba(255,107,53,0.05) 40%, transparent 70%)',
+              }}
+            />
           </div>
 
           <div className="relative mx-auto max-w-4xl text-center">
@@ -675,7 +855,9 @@ export default function HomePage() {
                 <h3 className="font-serif text-6xl font-bold sm:text-7xl md:text-8xl text-white">
                   <NumberCounter to={5000} />
                 </h3>
-                <p className="mt-4 text-sm font-medium uppercase tracking-widest text-tow-muted">Active Users</p>
+                <p className="mt-4 text-sm font-medium uppercase tracking-widest text-tow-muted">
+                  Active Users
+                </p>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -686,7 +868,9 @@ export default function HomePage() {
                 <h3 className="font-serif text-6xl font-bold sm:text-7xl md:text-8xl text-[#FF6B35]">
                   <NumberCounter to={12000} />
                 </h3>
-                <p className="mt-4 text-sm font-medium uppercase tracking-widest text-tow-muted">Successful Tows</p>
+                <p className="mt-4 text-sm font-medium uppercase tracking-widest text-tow-muted">
+                  Successful Tows
+                </p>
               </motion.div>
             </div>
           </div>
@@ -738,7 +922,8 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.15, duration: 0.6 }}
             >
-              Flexible work, consistent requests, and real-time earnings visibility. Join the network of verified tow truck drivers.
+              Flexible work, consistent requests, and real-time earnings visibility. Join
+              the network of verified tow truck drivers.
             </motion.p>
             <motion.div
               className="mt-10"
@@ -752,7 +937,19 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/40 sm:text-base cursor-none"
               >
                 Join as a Driver
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </MagneticButton>
             </motion.div>
           </div>
@@ -803,7 +1000,19 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full bg-[#FF6B35] px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#E85D31] hover:shadow-xl sm:text-base"
               >
                 Download App
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </a>
               <Link
                 to="/contact"

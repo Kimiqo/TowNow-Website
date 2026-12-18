@@ -6,7 +6,8 @@ import DriverPage from './pages/DriverPage'
 import HomePage from './pages/HomePage'
 import PrivacyPage from './pages/PrivacyPage'
 import LoginPage from './pages/LoginPage'
-import BookPage from './pages/BookPage'
+import { lazy, Suspense } from 'react'
+const BookPage = lazy(() => import('./pages/BookPage'))
 import CustomCursor from './components/CustomCursor'
 
 function App() {
@@ -21,7 +22,20 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/book" element={<BookPage />} />
+          <Route
+            path="/book"
+            element={
+              <Suspense
+                fallback={
+                  <p role="status" className="p-8">
+                    Loading booking…
+                  </p>
+                }
+              >
+                <BookPage />
+              </Suspense>
+            }
+          />
         </Routes>
       </Layout>
     </>
