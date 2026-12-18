@@ -6,6 +6,7 @@ import PlaceInput from './PlaceInput'
 import TripPanel from './TripPanel'
 import { useSession } from './useSession'
 import { useLiveTrip } from './useLiveTrip'
+import { useBookingFeatures } from './useBookingFeatures'
 import { finished, money } from './types'
 import type { BookingDraft, Draft, Quote, Trip } from './types'
 
@@ -20,6 +21,16 @@ export default function BookingExperience({
 }) {
   const { user, loading: sessionLoading, error: sessionError, reload } = useSession()
   const live = useLiveTrip(user?.id)
+  const availability = useBookingFeatures()
+  const services = [
+    ['breakdown_tow', 'Breakdown tow'],
+    ['accident_tow', 'Accident tow'],
+  ].filter(([id]) => availability.features?.enabledServices.includes(id))
+  const bookingEnabled = Boolean(
+    availability.features?.webBookingEnabled &&
+      availability.features.paymentMethods.includes('cash') &&
+      services.length,
+  )
   const [step, setStep] = useState<'locations' | 'auth' | 'quote'>('locations')
   const [selecting, setSelecting] = useState<'pickup' | 'destination'>('pickup')
   const [quote, setQuote] = useState<Quote | null>(null)
@@ -40,6 +51,8 @@ export default function BookingExperience({
     sidebar.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [step, live.trip?.id, user?.id])
   const body = (): BookingDraft => {
+    if (!bookingEnabled || !services.some(([id]) => id === draft.service))
+      throw new Error('This booking option is unavailable. Please review your service.')
     if (!draft.pickup || !draft.destination)
       throw new Error('Select a pickup and a destination first.')
     return {
@@ -209,6 +222,22 @@ export default function BookingExperience({
                     setStep('locations')
                   }}
                 />
+              ) : !availability.features ? (
+                <div className="booking-stack">
+                  <p role="status">
+                    {availability.error || 'Checking booking availability…'}
+                  </p>
+                  {availability.error && (
+                    <button className="booking-secondary" onClick={availability.retry}>
+                      Retry availability check
+                    </button>
+                  )}
+                </div>
+              ) : !bookingEnabled ? (
+                <div className="booking-stack">
+                  <h2>Website booking is temporarily unavailable</h2>
+                  <p>Your existing tow and trip history remain accessible.</p>
+                </div>
               ) : step === 'auth' && !user ? (
                 <AuthForm onBack={() => setStep('locations')} />
               ) : step === 'quote' && quote ? (
@@ -257,7 +286,7 @@ export default function BookingExperience({
                   </p>
                   <button
                     className="booking-primary"
-                    disabled={busy}
+                    disabled={busy || !services.some(([id]) => id === draft.service)}
                     onClick={() => void requestTow()}
                   >
                     {busy
@@ -337,8 +366,16 @@ export default function BookingExperience({
                       value={draft.service}
                       onChange={(event) => edit({ service: event.target.value })}
                     >
-                      <option value="breakdown_tow">Breakdown tow</option>
-                      <option value="accident_tow">Accident tow</option>
+                      {!services.some(([id]) => id === draft.service) && (
+                        <option value={draft.service} disabled>
+                          Choose an available service
+                        </option>
+                      )}
+                      {services.map(([id, label]) => (
+                        <option key={id} value={id}>
+                          {label}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <label>
@@ -373,7 +410,12 @@ export default function BookingExperience({
                   </label>
                   <button
                     className="booking-primary"
-                    disabled={busy || !draft.pickup || !draft.destination}
+                    disabled={
+                      busy ||
+                      !draft.pickup ||
+                      !draft.destination ||
+                      !services.some(([id]) => id === draft.service)
+                    }
                   >
                     {busy
                       ? 'Getting your price…'
